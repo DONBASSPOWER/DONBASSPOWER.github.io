@@ -110,19 +110,6 @@ a { color: inherit; }
 
 .vibe-toggle:hover, .wish-button:hover { background: #fbe2ec; }
 
-.music-panel {
-  justify-self: end;
-  width: min(560px, 100%);
-  overflow: hidden;
-  border: 1px solid rgba(231, 191, 208, .72);
-  border-radius: 16px;
-  background: rgba(255, 253, 254, .92);
-  box-shadow: 0 16px 38px rgba(109, 52, 73, .08);
-}
-
-.music-panel[hidden] { display: none; }
-.music-panel iframe { display: block; width: 100%; height: 150px; border: 0; background: transparent; }
-
 .together-panel {
   display: grid;
   justify-items: center;
@@ -723,8 +710,6 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .topbar-main { align-items: flex-start; }
   .brand { padding-top: 10px; font-size: .72rem; letter-spacing: .08em; }
   .vibe-toggle { max-width: 175px; padding: 8px 10px; font-size: .72rem; }
-  .music-panel { justify-self: stretch; width: 100%; }
-  .music-panel iframe { height: 150px; }
   .site-nav { gap: 4px; padding: 4px; border-radius: 15px; }
   .nav-link { min-height: 38px; padding: 8px 11px; font-size: .74rem; }
   .page-shell { width: calc(100% - 28px); gap: 17px; min-height: calc(100vh - 180px); padding: 16px 0 34px; }

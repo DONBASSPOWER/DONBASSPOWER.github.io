@@ -14,44 +14,13 @@ if (snow) {
 }
 
 const vibeButton = document.querySelector("[data-vibe-toggle]");
-const topbar = vibeButton && vibeButton.closest(".topbar");
 
-if (vibeButton && topbar) {
-  const musicUrl = "https://embed.music.apple.com/us/album/%D0%BA%D0%B0%D0%BA-%D1%82%D0%B5%D0%B1%D1%8F-%D0%BF%D0%BE%D0%BA%D0%BE%D1%80%D0%B8%D1%82%D1%8C/1536400724?i=1536401470&autoplay=1";
-  const musicPanel = document.createElement("section");
-  musicPanel.className = "music-panel";
-  musicPanel.setAttribute("aria-label", "Как тебя покорить — Перемотка");
-
-  const playerFrame = document.createElement("iframe");
-  playerFrame.title = "Трек «Как тебя покорить» — Перемотка в Apple Music";
-  playerFrame.height = 150;
-  playerFrame.loading = "eager";
-  playerFrame.allow = "autoplay *; encrypted-media *; fullscreen *; clipboard-write";
-  playerFrame.referrerPolicy = "strict-origin-when-cross-origin";
-  musicPanel.appendChild(playerFrame);
-  topbar.appendChild(musicPanel);
-
-  document.body.classList.add("vibe-on");
-  vibeButton.setAttribute("aria-pressed", "true");
-  vibeButton.textContent = "♫ Выключить музыку";
-  playerFrame.src = musicUrl;
-
+if (vibeButton) {
   vibeButton.addEventListener("click", () => {
     const isOn = document.body.classList.contains("vibe-on");
-    if (isOn) {
-      document.body.classList.remove("vibe-on");
-      vibeButton.setAttribute("aria-pressed", "false");
-      vibeButton.textContent = "♫ Включить музыку";
-      musicPanel.hidden = true;
-      playerFrame.src = "about:blank";
-      return;
-    }
-
-    document.body.classList.add("vibe-on");
-    vibeButton.setAttribute("aria-pressed", "true");
-    vibeButton.textContent = "♫ Выключить музыку";
-    musicPanel.hidden = false;
-    playerFrame.src = musicUrl;
+    document.body.classList.toggle("vibe-on", !isOn);
+    vibeButton.setAttribute("aria-pressed", String(!isOn));
+    vibeButton.textContent = isOn ? "❄ Включить зимний вайб" : "❄ Выключить зимний вайб";
   });
 }
 
