@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12283a">
+  <title>Для моей Катюши — с Новым годом!</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #12283a;
+      --night-deep: #0c1c2b;
+      --cream: #fff6e8;
+      --gold: #f4cb83;
+      --rose: #ee9b91;
+      --muted: #c5d0d5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(80, 119, 130, .34), transparent 48%),
+        linear-gradient(160deg, var(--night), var(--night-deep) 82%);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    button, input { font: inherit; }
+    button { color: inherit; }
+
+    .snow {
+      position: fixed;
+      z-index: 0;
+      inset: -10vh 0 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .flake {
+      position: absolute;
+      top: -12px;
+      color: #fff;
+      opacity: .7;
+      animation: fall linear infinite;
+      text-shadow: 0 0 10px rgba(255,255,255,.55);
+    }
+
+    @keyframes fall {
+      to { transform: translate3d(35px, 112vh, 0) rotate(260deg); }
+    }
+
+    .topbar, main, footer { position: relative; z-index: 1; }
+
+    .topbar {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+      padding: 25px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      color: var(--gold);
+      font-size: .9rem;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .year-pill {
+      padding: 8px 13px;
+      border: 1px solid rgba(244,203,131,.35);
+      border-radius: 999px;
+      color: var(--gold);
+      font: 600 .78rem/1.2 Arial, sans-serif;
+      letter-spacing: .12em;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 40px));
+      min-height: calc(100vh - 144px);
+      margin: auto;
+      display: grid;
+      align-items: center;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      padding: 24px 0 48px;
+      animation: appear .55s ease both;
+    }
+
+    .page.active { display: block; }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: var(--gold);
+      font: 600 .72rem/1.4 Arial, sans-serif;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: clamp(3rem, 8vw, 6.7rem);
+      font-weight: 400;
+      line-height: .96;
+      letter-spacing: -.045em;
+    }
+
+    h1 span, .accent { color: var(--gold); }
+
+    .intro {
+      max-width: 560px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2.2vw, 1.28rem);
+      line-height: 1.65;
+    }
+
+    .tree-scene {
+      position: relative;
+      width: min(260px, 65vw);
+      height: 205px;
+      margin: 0 auto 23px;
+    }
+
+    .tree {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 0;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 10px 24px rgba(0,0,0,.2));
+    }
+
+    .tree::before, .tree::after {
+      position: absolute;
+      left: 50%;
+      width: 0;
+      height: 0;
+      content: "";
+      transform: translateX(-50%);
+      border-right: 87px solid transparent;
+      border-left: 87px solid transparent;
+      border-bottom: 116px solid #286453;
+    }
+
+    .tree::before { bottom: 23px; }
+    .tree::after {
+      bottom: 0;
+      border-right-width: 112px;
+      border-left-width: 112px;
+      border-bottom-width: 143px;
+      border-bottom-color: #1d5147;
+    }
+
+    .trunk {
+      position: absolute;
+      z-index: -1;
+      bottom: -7px;
+      left: -12px;
+      width: 24px;
+      height: 36px;
+      background: #875b40;
+    }
+
+    .star {
+      position: absolute;
+      z-index: 1;
+      top: -184px;
+      left: -14px;
+      color: var(--gold);
+      font-size: 30px;
+      text-shadow: 0 0 22px rgba(244,203,131,.75);
+      animation: glow 2.4s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow { to { text-shadow: 0 0 34px rgba(255,224,153,1); } }
+
+    .ornament {
+      position: absolute;
+      z-index: 2;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--rose);
+      box-shadow: 0 0 13px rgba(238,155,145,.7);
+    }
+
+    .o1 { top: -103px; left: -45px; }
+    .o2 { top: -76px; left: 34px; background: var(--gold); }
+    .o3 { top: -38px; left: -68px; background: #d7e4dc; }
+    .o4 { top: -44px; left: 62px; }
+    .o5 { top: 4px; left: -28px; background: var(--gold); }
+
+    .countdown {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font: .78rem/1.5 Arial, sans-serif;
+      letter-spacing: .08em;
+    }
+
+    .countdown strong { color: var(--gold); }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .button {
+      min-height: 48px;
+      padding: 13px 22px;
+      border: 1px solid rgba(244,203,131,.62);
+      border-radius: 999px;
+      background: var(--gold);
+      color: #1b2b32;
+      cursor: pointer;
+      font: 700 .88rem/1 Arial, sans-serif;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(244,203,131,.2); }
+    .button.secondary { background: transparent; color: var(--cream); }
+    .button.secondary:hover { background: rgba(255,255,255,.08); }
+
+    .content-card {
+      width: min(760px, 100%);
+      margin: auto;
+      padding: clamp(24px, 5vw, 52px);
+      border: 1px solid rgba(244,203,131,.25);
+      border-radius: 28px;
+      background: linear-gradient(140deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+      box-shadow: 0 24px 80px rgba(0,0,0,.16);
+    }
+
+    h2 {
+      margin-bottom: 18px;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -.035em;
+    }
+
+    .letter {
+      color: #e4e6df;
+      font-size: clamp(1.08rem, 2.1vw, 1.25rem);
+      line-height: 1.85;
+    }
+
+    .letter p { margin-bottom: 17px; }
+    .signature { margin-top: 26px; color: var(--gold); font-style: italic; }
+
+    .memory-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(280px, 1.1fr);
+      gap: 34px;
+      align-items: center;
+    }
+
+    .memory-copy p:not(.eyebrow) {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .upload {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      margin-top: 8px;
+      padding: 12px 16px;
+      border: 1px solid rgba(244,203,131,.55);
+      border-radius: 999px;
+      color: var(--gold);
+      cursor: pointer;
+      font: 600 .82rem/1 Arial, sans-serif;
+    }
+
+    .upload:hover { background: rgba(244,203,131,.08); }
+    .upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+    .photo-grid {
+      min-height: 260px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: 130px;
+      gap: 10px;
+    }
+
+    .photo-slot {
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border: 1px dashed rgba(244,203,131,.38);
+      border-radius: 18px;
+      background: rgba(255,255,255,.04);
+      color: rgba(255,246,232,.55);
+      text-align: center;
+      font-size: .88rem;
+    }
+
+    .photo-slot:first-child { grid-row: span 2; }
+    .photo-slot img { width: 100%; height: 100%; object-fit: cover; }
+
+    .gift {
+      position: relative;
+      width: 140px;
+      height: 130px;
+      margin: 8px auto 28px;
+      cursor: pointer;
+      transition: transform .35s ease;
+    }
+
+    .gift:hover { transform: translateY(-6px) rotate(-2deg); }
+    .gift-box {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 88px;
+      border-radius: 8px;
+      background: var(--rose);
+      box-shadow: 0 16px 36px rgba(0,0,0,.2);
+    }
+
+    .gift-box::before {
+      position: absolute;
+      inset: 0 auto 0 50%;
+      width: 21px;
+      content: "";
+      transform: translateX(-50%);
+      background: var(--gold);
+    }
+
+    .gift-lid {
+      position: absolute;
+      z-index: 1;
+      top: 28px;
+      left: -8px;
+      width: 156px;
+      height: 24px;
+      border-radius: 6px;
+      background: #f2ada0;
+      transition: transform .45s ease;
+    }
+
+    .gift-lid::before, .gift-lid::after {
+      position: absolute;
+      bottom: 18px;
+      width: 28px;
+      height: 22px;
+      border: 6px solid var(--gold);
+      border-radius: 50% 50% 0 50%;
+      content: "";
+    }
+
+    .gift-lid::before { left: 50px; transform: rotate(25deg); }
+    .gift-lid::after { left: 76px; transform: scaleX(-1) rotate(25deg); }
+    .gift.open .gift-lid { transform: translateY(-34px) rotate(-9deg); }
+
+    .surprise {
+      min-height: 2em;
+      margin: 0 auto 24px;
+      color: var(--gold);
+      font-size: clamp(1.25rem, 3vw, 1.8rem);
+      line-height: 1.5;
+    }
+
+    .wish-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 24px 0 30px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .wish-list li {
+      padding: 10px 14px;
+      border: 1px solid rgba(255,246,232,.13);
+      border-radius: 999px;
+      color: var(--muted);
+      font: .86rem/1.2 Arial, sans-serif;
+    }
+
+    .page-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      width: min(760px, 100%);
+      margin: 22px auto 0;
+    }
+
+    .page-nav .button { min-height: 42px; padding: 11px 17px; }
+
+    footer {
+      padding: 14px 20px 24px;
+      color: rgba(197,208,213,.65);
+      text-align: center;
+      font: .72rem/1.5 Arial, sans-serif;
+      letter-spacing: .04em;
+    }
+
+    .hearts { color: var(--rose); }
+
+    @media (max-width: 700px) {
+      .topbar { width: calc(100% - 32px); padding: 18px 0; }
+      main { width: calc(100% - 32px); min-height: calc(100vh - 125px); }
+      .memory-layout { grid-template-columns: 1fr; gap: 23px; }
+      .photo-grid { min-height: 220px; grid-auto-rows: 105px; }
+      .content-card { border-radius: 22px; }
+      .page-nav { margin-top: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand">маленькая история для тебя</div>
+    <div class="year-pill">ЗИМА · 2027</div>
+  </header>
+
+  <main>
+    <section class="page active" id="page-0" aria-label="Начало">
+      <div class="hero">
+        <p class="eyebrow">для самой любимой</p>
+        <div class="tree-scene" aria-hidden="true">
+          <div class="tree">
+            <span class="star">✦</span>
+            <i class="ornament o1"></i><i class="ornament o2"></i>
+            <i class="ornament o3"></i><i class="ornament o4"></i>
+            <i class="ornament o5"></i><i class="trunk"></i>
+          </div>
+        </div>
+        <h1>С Новым<br><span>годом,</span><br>Катюша</h1>
+        <p class="intro">Я приготовил для тебя маленькую зимнюю историю. Устраивайся поуютнее, солнышко.</p>
+        <p class="countdown" id="countdown" aria-live="polite"></p>
+        <button class="button" data-next>Открыть нашу историю <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="page" id="page-1" aria-label="Письмо">
+      <article class="content-card">
+        <p class="eyebrow">несколько слов от сердца</p>
+        <h2>Моя <span class="accent">любовь,</span></h2>
+        <div class="letter">
+          <p>Спасибо тебе за этот прекрасный год. Мы прожили нашу годовщину — и вот уже встречаем новый год вместе. Даже не верится: как будто мы уже два года рядом, и каждый день с тобой становится чем-то по-настоящему дорогим.</p>
+          <p>Я невероятно сильно тебя люблю. Спасибо за твою нежность, за улыбки, за все наши моменты — и за то, что рядом с тобой обычные дни становятся особенными.</p>
+          <p>Пусть в новом, 2027 году у нас всё получится. Пусть будет больше счастливых дней, общих планов, тёплых объятий и поводов сказать друг другу: «Как же хорошо, что мы есть друг у друга».</p>
+          <p class="signature">С Новым годом, моя Катюша. Я выбираю тебя — снова и снова. <span class="hearts">♥</span></p>
+        </div>
+      </article>
+      <nav class="page-nav" aria-label="Навигация по истории">
+        <button class="button secondary" data-prev>← Назад</button>
+        <button class="button" data-next>Наши моменты →</button>
+      </nav>
+    </section>
+
+    <section class="page" id="page-2" aria-label="Наши моменты">
+      <article class="content-card memory-layout">
+        <div class="memory-copy">
+          <p class="eyebrow">самое ценное — это мы</p>
+          <h2>Наши <span class="accent">моменты</span></h2>
+          <p>У каждого нашего дня есть своя маленькая магия. Здесь можно собрать несколько любимых воспоминаний — выбери совместные фото, и они появятся прямо на этой страничке.</p>
+          <label class="upload">Добавить наши фото
+            <input id="photo-input" type="file" accept="image/*" multiple>
+          </label>
+          <p style="font-size:.77rem!important;margin-top:12px">Фото остаются только в этом браузере и никуда не отправляются.</p>
+        </div>
+        <div class="photo-grid" id="photo-grid" aria-live="polite">
+          <div class="photo-slot">наше любимое фото</div>
+          <div class="photo-slot">этот смешной день</div>
+          <div class="photo-slot">и ещё одно «мы»</div>
+        </div>
+      </article>
+      <nav class="page-nav" aria-label="Навигация по истории">
+        <button class="button secondary" data-prev>← Письмо</button>
+        <button class="button" data-next>А теперь — сюрприз →</button>
+      </nav>
+    </section>
+
+    <section class="page" id="page-3" aria-label="Сюрприз">
+      <article class="content-card hero">
+        <p class="eyebrow">маленькое новогоднее чудо</p>
+        <h2>Для тебя есть <span class="accent">подарок</span></h2>
+        <button class="gift" id="gift" aria-label="Открыть подарок">
+          <span class="gift-lid"></span><span class="gift-box"></span>
+        </button>
+        <p class="surprise" id="surprise" aria-live="polite">Нажми на коробочку, котеночек</p>
+        <p class="intro">А загадай ещё желание на нас двоих — пусть в новом году оно обязательно сбудется.</p>
+        <ul class="wish-list">
+          <li>больше приключений</li><li>уютных вечеров</li>
+          <li>смеха до слёз</li><li>и всегда — вместе</li>
+        </ul>
+        <button class="button secondary" data-prev>← К нашим фото</button>
+      </article>
+    </section>
+  </main>
+
+  <footer>Сделано с любовью для Катюши <span class="hearts">♥</span> · Новый год, 2027</footer>
+
+  <script>
+    const pages = Array.from(document.querySelectorAll(".page"));
+    let currentPage = 0;
+
+    function showPage(index) {
+      currentPage = Math.max(0, Math.min(index, pages.length - 1));
+      pages.forEach((page, pageIndex) => {
+        page.classList.toggle("active", pageIndex === currentPage);
+        page.setAttribute("aria-hidden", String(pageIndex !== currentPage));
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-next]").forEach(button => {
+      button.addEventListener("click", () => showPage(currentPage + 1));
+    });
+    document.querySelectorAll("[data-prev]").forEach(button => {
+      button.addEventListener("click", () => showPage(currentPage - 1));
+    });
+
+    const snow = document.querySelector(".snow");
+    for (let i = 0; i < 42; i++) {
+      const flake = document.createElement("span");
+      flake.className = "flake";
+      flake.textContent = i % 4 === 0 ? "✦" : "•";
+      flake.style.left = `${Math.random() * 100}%`;
+      flake.style.animationDuration = `${8 + Math.random() * 12}s`;
+      flake.style.animationDelay = `${Math.random() * -18}s`;
+      flake.style.fontSize = `${5 + Math.random() * 10}px`;
+      snow.appendChild(flake);
+    }
+
+    function updateCountdown() {
+      const target = new Date(2027, 0, 1);
+      const remaining = target - new Date();
+      const output = document.getElementById("countdown");
+      if (remaining <= 0) {
+        output.innerHTML = "<strong>Пусть 2027-й будет нашим счастливым годом ✦</strong>";
+        return;
+      }
+      const days = Math.floor(remaining / 86400000);
+      const hours = Math.floor((remaining % 86400000) / 3600000);
+      const minutes = Math.floor((remaining % 3600000) / 60000);
+      output.innerHTML = `До нового года осталось <strong>${days} дн. ${hours} ч. ${minutes} мин.</strong>`;
+    }
+    updateCountdown();
+    window.setInterval(updateCountdown, 60000);
+
+    document.getElementById("photo-input").addEventListener("change", event => {
+      const files = Array.from(event.target.files || []).filter(file => file.type.startsWith("image/"));
+      if (!files.length) return;
+      const grid = document.getElementById("photo-grid");
+      grid.replaceChildren();
+      files.slice(0, 6).forEach(file => {
+        const image = document.createElement("img");
+        image.src = URL.createObjectURL(file);
+        image.alt = "Совместное воспоминание";
+        const slot = document.createElement("div");
+        slot.className = "photo-slot";
+        slot.appendChild(image);
+        grid.appendChild(slot);
+      });
+    });
+
+    document.getElementById("gift").addEventListener("click", event => {
+      event.currentTarget.classList.add("open");
+      document.getElementById("surprise").textContent = "Моё самое большое чудо — это ты. Люблю тебя, солнышко! ♥";
+    });
+  </script>
+</body>
+</html>
