@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff0f5">
+  <meta name="description" content="Наши желания на 2027 год">
+  <title>Для моей Катюши | Пожелания</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="wishes">
+  <div class="snow" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="topbar-main">
+      <a class="brand" href="index.html">Для Катюши <span aria-hidden="true">♥</span></a>
+      <button class="vibe-toggle" data-vibe-toggle type="button" aria-pressed="false">❄ Включить зимний вайб</button>
+    </div>
+    <nav class="site-nav" aria-label="Основная навигация">
+      <a class="nav-link" href="index.html">Главная</a>
+      <a class="nav-link" href="letter.html">Письмо</a>
+      <a class="nav-link" href="year.html">Итоги года</a>
+      <a class="nav-link" href="wishes.html" aria-current="page">Пожелания</a>
+      <a class="nav-link" href="gift.html">Подарок</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <header class="page-heading">
+      <p class="eyebrow">загадай вместе со мной</p>
+      <h1>Пожелания <span class="accent">на 2027</span></h1>
+      <p class="body-copy">Выбери столько желаний, сколько захочется. Когда подтвердишь список, он сохранится и больше не будет редактироваться.</p>
+    </header>
+
+    <section class="wish-panel surface" aria-labelledby="wish-heading">
+      <div class="wish-intro">
+        <span class="wish-star" aria-hidden="true">✦</span>
+        <div>
+          <h2 id="wish-heading">Что возьмём <span class="accent">с собой?</span></h2>
+          <p class="body-copy">Можно выбрать несколько вариантов, а можно собрать весь список.</p>
+        </div>
+      </div>
+      <div class="wish-list" role="group" aria-label="Выбери желания">
+        <button class="wish-button" type="button" data-wish="Больше приключений" aria-pressed="false">Больше приключений</button>
+        <button class="wish-button" type="button" data-wish="Уютные вечера вдвоём" aria-pressed="false">Уютные вечера вдвоём</button>
+        <button class="wish-button" type="button" data-wish="Смех до слёз" aria-pressed="false">Смех до слёз</button>
+        <button class="wish-button" type="button" data-wish="Всегда быть рядом" aria-pressed="false">Всегда быть рядом</button>
+        <button class="wish-button" type="button" data-wish="Маленькие поездки" aria-pressed="false">Маленькие поездки</button>
+        <button class="wish-button" type="button" data-wish="Свидания без повода" aria-pressed="false">Свидания без повода</button>
+      </div>
+      <div class="wish-confirm-row">
+        <button class="action" id="wish-confirm" type="button" disabled>Подтвердить желания</button>
+        <p class="wish-result" id="wish-result" aria-live="polite">Пока ничего не выбрано.</p>
+      </div>
+      <p class="form-message" id="wish-storage-message" aria-live="polite"></p>
+    </section>
+    <a class="text-link" href="gift.html">А теперь самое время за подарком <span aria-hidden="true">→</span></a>
+  </main>
+
+  <footer class="site-footer">Сделано с любовью для Катюши <span class="hearts">♥</span> · 2027</footer>
+</body>
+</html>

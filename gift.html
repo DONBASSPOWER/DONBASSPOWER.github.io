@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff0f5">
+  <meta name="description" content="Подарок и секретный купон для Катюши">
+  <title>Для моей Катюши | Подарок</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="gift">
+  <div class="snow" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="topbar-main">
+      <a class="brand" href="index.html">Для Катюши <span aria-hidden="true">♥</span></a>
+      <button class="vibe-toggle" data-vibe-toggle type="button" aria-pressed="false">❄ Включить зимний вайб</button>
+    </div>
+    <nav class="site-nav" aria-label="Основная навигация">
+      <a class="nav-link" href="index.html">Главная</a>
+      <a class="nav-link" href="letter.html">Письмо</a>
+      <a class="nav-link" href="year.html">Итоги года</a>
+      <a class="nav-link" href="wishes.html">Пожелания</a>
+      <a class="nav-link" href="gift.html" aria-current="page">Подарок</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <header class="page-heading">
+      <p class="eyebrow">маленькое новогоднее чудо</p>
+      <h1>Подарок <span class="accent">для тебя</span></h1>
+      <p class="body-copy">Кажется, внутри спрятано кое-что очень важное. Нажми на коробочку.</p>
+    </header>
+
+    <section class="gift-panel surface" aria-labelledby="gift-heading">
+      <h2 class="visually-hidden" id="gift-heading">Открой подарок</h2>
+      <div class="gift-stage" id="gift-stage">
+        <span class="gift-spark gift-spark-one" aria-hidden="true">✦</span>
+        <span class="gift-spark gift-spark-two" aria-hidden="true">✧</span>
+        <span class="gift-spark gift-spark-three" aria-hidden="true">♥</span>
+        <button class="gift-box" id="gift-open" type="button" aria-label="Открыть новогодний подарок" aria-expanded="false" aria-controls="gift-message">
+          <span class="gift-lid"><span class="gift-bow"></span></span>
+          <span class="gift-body"><span class="gift-ribbon"></span></span>
+        </button>
+        <div class="gift-message" id="gift-message" aria-live="polite" aria-hidden="true"></div>
+      </div>
+      <p class="gift-hint" id="gift-hint">Нажми на коробочку, котеночек.</p>
+      <p class="body-copy">Моё самое большое чудо уже рядом. Люблю тебя, солнышко! <span class="hearts">♥</span></p>
+    </section>
+
+    <section class="coupon-panel surface" aria-labelledby="coupon-title">
+      <div class="coupon-decoration" aria-hidden="true">✦</div>
+      <p class="eyebrow">секретный уровень подарков</p>
+      <div class="coupon-card">
+        <span class="coupon-label">Купон без срока давности</span>
+        <h2 id="coupon-title">Ещё один секретный подарок</h2>
+        <p class="coupon-copy">Обещаю вручить его после праздников. Что именно? Секрет, но уже в работе.</p>
+        <label class="good-girl">
+          <input id="good-girl" type="checkbox">
+          <span>Обещаю оставаться хорошей девушкой</span>
+        </label>
+        <button class="coupon-button" id="coupon-activate" type="button" disabled>Активировать купон</button>
+        <p class="coupon-message" id="coupon-message" aria-live="polite">Сначала поставь галочку, чтобы открыть купон.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">Сделано с любовью для Катюши <span class="hearts">♥</span> · 2027</footer>
+</body>
+</html>

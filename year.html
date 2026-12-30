@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff0f5">
+  <meta name="description" content="Итоги нашего года">
+  <title>Для моей Катюши | Итоги года</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="year">
+  <div class="snow" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="topbar-main">
+      <a class="brand" href="index.html">Для Катюши <span aria-hidden="true">♥</span></a>
+      <button class="vibe-toggle" data-vibe-toggle type="button" aria-pressed="false">❄ Включить зимний вайб</button>
+    </div>
+    <nav class="site-nav" aria-label="Основная навигация">
+      <a class="nav-link" href="index.html">Главная</a>
+      <a class="nav-link" href="letter.html">Письмо</a>
+      <a class="nav-link" href="year.html" aria-current="page">Итоги года</a>
+      <a class="nav-link" href="wishes.html">Пожелания</a>
+      <a class="nav-link" href="gift.html">Подарок</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <header class="page-heading">
+      <p class="eyebrow">наш 2026 в двух историях</p>
+      <h1>Итоги <span class="accent">года</span></h1>
+      <p class="body-copy">Самые памятные моменты мы упаковали как маленькие подарки. Нажми на коробку, чтобы открыть.</p>
+    </header>
+
+    <section class="memory-grid" aria-label="Памятные моменты года">
+      <button class="memory-card" type="button" data-memory-card aria-expanded="false" aria-label="Открыть упаковку: главная шутка года">
+        <span class="memory-title">Главная шутка года</span>
+        <span class="memory-package" aria-hidden="true">
+          <span class="package-bow"></span>
+          <span class="package-ribbon"></span>
+          <span class="package-hint">Нажми, чтобы открыть</span>
+        </span>
+        <span class="memory-reveal" data-memory-reveal aria-hidden="true">«Мужик примерил шляпу, а она ему идёт»</span>
+      </button>
+
+      <button class="memory-card memory-card-alt" type="button" data-memory-card aria-expanded="false" aria-label="Открыть упаковку: лучшие вечера">
+        <span class="memory-title">Лучшие вечера</span>
+        <span class="memory-package" aria-hidden="true">
+          <span class="package-bow"></span>
+          <span class="package-ribbon"></span>
+          <span class="package-hint">Нажми, чтобы открыть</span>
+        </span>
+        <span class="memory-reveal" data-memory-reveal aria-hidden="true">Совместные посиделки в дискордике, катки в дотку и репо, а также совместные вечера у меня дома.</span>
+      </button>
+    </section>
+
+    <aside class="year-keepsake surface">
+      <span class="keepsake-icon" aria-hidden="true">✦</span>
+      <div>
+        <p class="eyebrow">самая ценная часть года</p>
+        <h2>Провести этот год <span class="accent">вместе</span></h2>
+        <p class="body-copy">И забрать с собой в новую главу всё хорошее, что мы прожили рядом.</p>
+      </div>
+    </aside>
+    <a class="text-link" href="wishes.html">Загадаем желания на 2027 <span aria-hidden="true">→</span></a>
+  </main>
+
+  <footer class="site-footer">Сделано с любовью для Катюши <span class="hearts">♥</span> · 2027</footer>
+</body>
+</html>
