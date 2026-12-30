@@ -14,72 +14,64 @@ if (snow) {
 }
 
 const vibeButton = document.querySelector("[data-vibe-toggle]");
-const melodyNotes = [659.25, 783.99, 880, 783.99, 659.25, 587.33, 523.25, 587.33];
-let audioContext = null;
-let melodyTimer = null;
+const topbar = vibeButton && vibeButton.closest(".topbar");
 
-function playBell(frequency) {
-  const now = audioContext.currentTime;
-  const oscillator = audioContext.createOscillator();
-  const volume = audioContext.createGain();
-  oscillator.type = "sine";
-  oscillator.frequency.setValueAtTime(frequency, now);
-  volume.gain.setValueAtTime(0.0001, now);
-  volume.gain.exponentialRampToValueAtTime(0.035, now + 0.035);
-  volume.gain.exponentialRampToValueAtTime(0.0001, now + 0.52);
-  oscillator.connect(volume);
-  volume.connect(audioContext.destination);
-  oscillator.start(now);
-  oscillator.stop(now + 0.54);
-}
+if (vibeButton && topbar) {
+  const musicPanel = document.createElement("section");
+  musicPanel.className = "vibe-player";
+  musicPanel.hidden = true;
+  musicPanel.setAttribute("aria-label", "Новогодний саундтрек");
 
-async function startMelody() {
-  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContextClass) return false;
-  if (!audioContext) audioContext = new AudioContextClass();
+  const musicCopy = document.createElement("div");
+  musicCopy.className = "vibe-player-copy";
+  const musicEyebrow = document.createElement("p");
+  musicEyebrow.className = "vibe-player-eyebrow";
+  musicEyebrow.textContent = "наш саундтрек";
+  const musicTitle = document.createElement("h2");
+  musicTitle.textContent = "Как тебя покорить";
+  const musicArtist = document.createElement("p");
+  musicArtist.textContent = "Перемотка";
+  const musicHint = document.createElement("p");
+  musicHint.className = "vibe-player-hint";
+  musicHint.textContent = "Плеер можно поставить на паузу и перематывать.";
+  const musicLink = document.createElement("a");
+  musicLink.className = "vibe-player-link";
+  musicLink.href = "https://www.youtube.com/watch?v=oyB_VvDOvWg";
+  musicLink.target = "_blank";
+  musicLink.rel = "noopener noreferrer";
+  musicLink.textContent = "Открыть на YouTube ↗";
+  musicCopy.append(musicEyebrow, musicTitle, musicArtist, musicHint, musicLink);
 
-  try {
-    await audioContext.resume();
-  } catch (error) {
-    console.error("Could not start the New Year melody.", error);
-    return false;
-  }
+  const playerFrame = document.createElement("iframe");
+  playerFrame.title = "Официальный клип «Как тебя покорить» — Перемотка";
+  playerFrame.loading = "lazy";
+  playerFrame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+  playerFrame.referrerPolicy = "strict-origin-when-cross-origin";
+  playerFrame.allowFullscreen = true;
+  playerFrame.src = "about:blank";
 
-  let noteIndex = 0;
-  const playNextNote = () => {
-    playBell(melodyNotes[noteIndex]);
-    noteIndex = (noteIndex + 1) % melodyNotes.length;
-  };
-  playNextNote();
-  melodyTimer = window.setInterval(playNextNote, 620);
-  return true;
-}
+  const playerWrap = document.createElement("div");
+  playerWrap.className = "vibe-player-frame";
+  playerWrap.appendChild(playerFrame);
+  musicPanel.append(musicCopy, playerWrap);
+  topbar.appendChild(musicPanel);
 
-if (vibeButton) {
-  vibeButton.addEventListener("click", async () => {
+  vibeButton.addEventListener("click", () => {
     const isOn = document.body.classList.contains("vibe-on");
     if (isOn) {
       document.body.classList.remove("vibe-on");
       vibeButton.setAttribute("aria-pressed", "false");
       vibeButton.textContent = "❄ Включить зимний вайб";
-      if (melodyTimer !== null) {
-        window.clearInterval(melodyTimer);
-        melodyTimer = null;
-      }
-      if (audioContext && audioContext.state === "running") {
-        try {
-          await audioContext.suspend();
-        } catch (error) {
-          console.error("Could not pause the New Year melody.", error);
-        }
-      }
+      musicPanel.hidden = true;
+      playerFrame.src = "about:blank";
       return;
     }
 
     document.body.classList.add("vibe-on");
     vibeButton.setAttribute("aria-pressed", "true");
     vibeButton.textContent = "❄ Выключить зимний вайб";
-    await startMelody();
+    musicPanel.hidden = false;
+    playerFrame.src = "https://www.youtube-nocookie.com/embed/oyB_VvDOvWg?autoplay=1&controls=1&playsinline=1&rel=0";
   });
 }
 

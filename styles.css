@@ -110,6 +110,28 @@ a { color: inherit; }
 
 .vibe-toggle:hover, .wish-button:hover { background: #fbe2ec; }
 
+.vibe-player {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 14px 24px;
+  padding: clamp(16px, 2.4vw, 24px);
+  border: 1px solid rgba(231, 191, 208, .72);
+  border-radius: 22px;
+  background: rgba(255, 253, 254, .92);
+  box-shadow: 0 16px 38px rgba(109, 52, 73, .08);
+}
+
+.vibe-player[hidden] { display: none; }
+.vibe-player-copy { display: grid; align-content: center; gap: 8px; }
+.vibe-player-eyebrow { color: var(--berry); font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.vibe-player h2 { margin: 0; color: var(--berry-dark); font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.1; }
+.vibe-player-copy > p { margin: 0; }
+.vibe-player-hint { color: var(--muted); font-size: .82rem; line-height: 1.5; }
+.vibe-player-link { justify-self: start; color: var(--berry-dark); font-size: .84rem; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.vibe-player-frame { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px; background: #3a2630; }
+.vibe-player-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+
 .site-nav {
   display: flex;
   gap: 8px;
@@ -691,6 +713,9 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   .topbar-main { align-items: flex-start; }
   .brand { padding-top: 10px; font-size: .72rem; letter-spacing: .08em; }
   .vibe-toggle { max-width: 175px; padding: 8px 10px; font-size: .72rem; }
+  .vibe-player { grid-template-columns: 1fr; gap: 12px; padding: 16px; border-radius: 19px; }
+  .vibe-player-copy { gap: 7px; }
+  .vibe-player-hint { font-size: .78rem; }
   .site-nav { gap: 4px; padding: 4px; border-radius: 15px; }
   .nav-link { min-height: 38px; padding: 8px 11px; font-size: .74rem; }
   .page-shell { width: calc(100% - 28px); gap: 17px; min-height: calc(100vh - 180px); padding: 16px 0 34px; }
